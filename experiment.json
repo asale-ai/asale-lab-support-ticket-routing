@@ -1,0 +1,15 @@
+{
+  "prompt": "Route each ticket using only the stated details. Return a single JSON array. Keep the input IDs and order. Each object has exactly id, queue, priority, needsHuman. Queues are security (exposed credentials), billing (payments or invoices), technical (errors or bugs), general (other questions). Priority is urgent for exposed credentials or production-wide outages, normal otherwise. needsHuman is true for both urgent cases and suspected duplicate charges, false otherwise. Tickets: [{\"id\":\"T1\",\"message\":\"My card was charged twice for invoice INV-104. Please check both charges.\"},{\"id\":\"T2\",\"message\":\"Every teammate is seeing HTTP 503 in production. All requests fail.\"},{\"id\":\"T3\",\"message\":\"Where do I change the language of the dashboard?\"},{\"id\":\"T4\",\"message\":\"I pasted a live API key into a public issue. I have not revoked it yet.\"},{\"id\":\"T5\",\"message\":\"Where can I download a copy of my latest invoice?\"},{\"id\":\"T6\",\"message\":\"The mobile preview has a layout bug. Desktop works, and there is a workaround.\"}]",
+  "max_output_tokens": 384,
+  "id": "support-ticket-routing",
+  "post": "support-ticket-model-comparison-2027",
+  "title": "GPT vs Claude support ticket routing",
+  "description": "Compare JSON decisions for the same six support tickets.",
+  "reference": "https://github.com/promptfoo/promptfoo",
+  "renderer": "tickets",
+  "repo": "asale-lab-support-ticket-routing",
+  "models": [
+    "gpt-6.3-astra",
+    "claude-fable-5-2"
+  ]
+}
